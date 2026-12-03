@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Required: upstream returns 401 without it. Put it in ./.env (see .env.example).
+      AryApi__ApiKey: ${ARY_API_KEY:?Set ARY_API_KEY in .env}
+      # nginx is the only client, so trust its X-Forwarded-For (gives the rate limiter real client IPs).
+      ReverseProxy__TrustForwardedHeaders: "true"
+      # Browser and API share an origin through nginx; this only matters if you call the API directly.
+      Cors__AllowedOrigins__0: http://localhost:8080
+    # Not published to the host: only reachable through nginx.
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ""
+        VITE_ENABLE_ADS: ${VITE_ENABLE_ADS:-false}
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

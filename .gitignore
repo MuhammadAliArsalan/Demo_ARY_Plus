@@ -1,0 +1,20 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+
+# Node
+node_modules/
+dist/
+
+# Env files (keep the examples)
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# Editors / OS
+.idea/
+.DS_Store
+Thumbs.db
