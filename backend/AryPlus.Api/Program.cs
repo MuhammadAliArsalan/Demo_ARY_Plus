@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using AryPlus.Api.Clients;
+using AryPlus.Api.Controllers;
 using AryPlus.Api.Infrastructure;
 using AryPlus.Api.Options;
 using AryPlus.Api.Services;
@@ -104,6 +105,7 @@ builder.Services.AddHttpClient(ProxyFetcher.HttpClientName, httpClient =>
 builder.Services.AddMemoryCache(options => options.SizeLimit = 2_000);
 builder.Services.AddSingleton<SeriesMapper>();
 builder.Services.AddScoped<ISeriesService, SeriesService>();
+builder.Services.AddScoped<IShowListService, ShowListService>();
 builder.Services.AddSingleton<ProxyFetcher>();
 
 // ---------- Errors ----------
@@ -119,7 +121,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(allowedOrigins)
             .WithMethods("GET", "HEAD", "OPTIONS")
             .WithHeaders("Accept", "Content-Type", "If-None-Match", "Range")
-            .WithExposedHeaders("ETag", "Content-Range", "Content-Length");
+            .WithExposedHeaders("ETag", "Content-Range", "Content-Length", SeriesController.LovSourceHeader);
     });
 });
 

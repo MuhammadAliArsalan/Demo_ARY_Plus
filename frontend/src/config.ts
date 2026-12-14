@@ -7,8 +7,6 @@ export const ENABLE_ADS = import.meta.env.VITE_ENABLE_ADS === 'true';
 export const ENABLE_IMAGE_PROXY = import.meta.env.VITE_ENABLE_IMAGE_PROXY !== 'false';
 export const ENABLE_STREAM_PROXY = import.meta.env.VITE_ENABLE_STREAM_PROXY !== 'false';
 
-export const SAMPLE_SERIES_ID = '6aabeb956ff05a2ba20dc641';
-
 export function apiUrl(path: string): string {
   return `${API_BASE_URL}${path}`;
 }

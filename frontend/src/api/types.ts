@@ -89,6 +89,12 @@ export interface EpisodePageDto {
   sort: 'asc' | 'desc' | string;
 }
 
+/** One entry of GET /api/series/lov (ShowListItemDto). */
+export interface ShowListItem {
+  id: string;
+  name: string;
+}
+
 /** RFC 7807 body our API returns on errors. */
 export interface ProblemDetails {
   type?: string;

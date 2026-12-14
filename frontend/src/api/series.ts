@@ -1,5 +1,10 @@
 import { getJson } from './client';
-import type { EpisodePageDto, SeriesDto } from './types';
+import type { EpisodePageDto, SeriesDto, ShowListItem } from './types';
+
+/** Show picker list, sorted by name. The response header X-LOV-Source says "upstream" or "fallback". */
+export function getShowList(signal?: AbortSignal): Promise<ShowListItem[]> {
+  return getJson<ShowListItem[]>('/api/series/lov', signal);
+}
 
 export function getSeries(id: string, signal?: AbortSignal): Promise<SeriesDto> {
   return getJson<SeriesDto>(`/api/series/${encodeURIComponent(id)}`, signal);

@@ -1,3 +1,35 @@
+/* ---------- Sub-navigation (back link + show switcher) ---------- */
+.subnav {
+  /* Above the hero so the picker's dropdown overlays it. */
+  position: relative;
+  z-index: 15;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+}
+
+.subnavInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  color: var(--text-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;

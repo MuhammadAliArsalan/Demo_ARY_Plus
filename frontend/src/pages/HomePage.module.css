@@ -1,0 +1,17 @@
+.home {
+  padding-top: clamp(2.5rem, 10vh, 6rem);
+  min-height: 70vh;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.pickerArea {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ApiError } from '../api/client';
-import { SAMPLE_SERIES_ID } from '../config';
 
 /** Skeleton screen matching the series page layout. */
 export function SeriesSkeleton() {
@@ -34,12 +33,11 @@ export function SeriesSkeleton() {
 
 export function ErrorState({ error, onRetry }: { error: Error | null; onRetry: () => void }) {
   const status = error instanceof ApiError ? error.status : null;
+  // An unknown ID (404) and a malformed one (400) both mean "no such show" to the viewer.
   const heading =
-    status === 400
-      ? 'That series ID looks wrong'
-      : status === 404
-        ? 'Series not found'
-        : status === 504
+    status === 400 || status === 404
+      ? 'Show not found'
+      : status === 504
           ? 'ARY Plus is taking too long to respond'
           : "We couldn't load this series";
 
@@ -56,8 +54,8 @@ export function ErrorState({ error, onRetry }: { error: Error | null; onRetry: (
             Retry
           </button>
         )}
-        <Link className="button button-ghost" to={`/series/${SAMPLE_SERIES_ID}`}>
-          Open the sample series
+        <Link className="button button-ghost" to="/">
+          ← All shows
         </Link>
       </div>
     </main>

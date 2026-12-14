@@ -46,6 +46,14 @@ public sealed class AryApiClient : IAryApiClient
         return episodePage;
     }
 
+    public async Task<UpstreamHomeResponse> GetHomeAsync(string relativePath, CancellationToken cancellationToken)
+    {
+        string relativeUrl = relativePath.TrimStart('/');
+
+        UpstreamHomeResponse home = await GetJsonAsync<UpstreamHomeResponse>(relativeUrl, "The home rails were not found upstream.", cancellationToken);
+        return home;
+    }
+
     private async Task<T> GetJsonAsync<T>(string relativeUrl, string notFoundMessage, CancellationToken cancellationToken)
         where T : class
     {

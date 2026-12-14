@@ -16,13 +16,38 @@ public sealed partial class SeriesController : ControllerBase
     [GeneratedRegex("^[0-9a-fA-F]{24}$")]
     private static partial Regex ObjectIdRegex();
 
+    /// <summary>Response header naming where the show list came from: "upstream" or "fallback".</summary>
+    public const string LovSourceHeader = "X-LOV-Source";
+
     private readonly ISeriesService _seriesService;
+    private readonly IShowListService _showListService;
     private readonly AryApiOptions _options;
 
-    public SeriesController(ISeriesService seriesService, IOptions<AryApiOptions> options)
+    public SeriesController(ISeriesService seriesService, IShowListService showListService, IOptions<AryApiOptions> options)
     {
         _seriesService = seriesService;
+        _showListService = showListService;
         _options = options.Value;
+    }
+
+    /// <summary>List of shows for the picker, sorted by name. The X-LOV-Source header says "upstream" or "fallback".</summary>
+    /// <remarks>
+    /// Declared before "{id}". Attribute routing also ranks the literal segment "lov" above the "{id}" parameter,
+    /// so "lov" is never treated as a series ID.
+    /// </remarks>
+    [HttpGet("lov")]
+    [ProducesResponseType<IReadOnlyList<ShowListItemDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status502BadGateway)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status504GatewayTimeout)]
+    public async Task<ActionResult<IReadOnlyList<ShowListItemDto>>> GetShowList(CancellationToken cancellationToken)
+    {
+        ShowListResult result = await _showListService.GetShowListAsync(cancellationToken);
+
+        int maxAgeSeconds = Math.Max(0, _options.CacheMinutes * 60);
+        Response.Headers[LovSourceHeader] = result.Source;
+        Response.Headers.CacheControl = $"public, max-age={maxAgeSeconds}";
+
+        return Ok(result.Items);
     }
 
     /// <summary>Get a series by its 24-character hex ID.</summary>

@@ -1,5 +1,5 @@
-import { Link, Navigate, Route, Routes } from 'react-router-dom';
-import { SAMPLE_SERIES_ID } from './config';
+import { Link, Route, Routes } from 'react-router-dom';
+import { HomePage } from './pages/HomePage';
 import { SeriesPage } from './pages/SeriesPage';
 
 export function App() {
@@ -10,14 +10,14 @@ export function App() {
       </a>
       <nav className="topbar" aria-label="Primary">
         <div className="container topbar-inner">
-          <Link to={`/series/${SAMPLE_SERIES_ID}`} className="brand">
+          <Link to="/" className="brand">
             ARY<span>Plus</span> <small>series viewer</small>
           </Link>
         </div>
       </nav>
       <div id="main-content">
         <Routes>
-          <Route path="/" element={<Navigate to={`/series/${SAMPLE_SERIES_ID}`} replace />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/series/:id" element={<SeriesPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -30,8 +30,8 @@ function NotFound() {
   return (
     <main className="page container error-state">
       <h1>Page not found</h1>
-      <Link className="button" to={`/series/${SAMPLE_SERIES_ID}`}>
-        Open the sample series
+      <Link className="button" to="/">
+        ← All shows
       </Link>
     </main>
   );

@@ -1,17 +1,59 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { SeriesDto, VideoDto } from '../api/types';
 import { EpisodesSection } from '../components/EpisodesSection';
 import { MediaGallery } from '../components/MediaGallery';
+import { ShowPicker } from '../components/ShowPicker';
 import { SmartImage } from '../components/SmartImage';
 import { ErrorState, SeriesSkeleton } from '../components/StatusViews';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { YouTubeEmbed } from '../components/YouTubeEmbed';
 import { useSeries } from '../hooks/useSeries';
+import { useShowList } from '../hooks/useShowList';
 import styles from './SeriesPage.module.css';
 
 export function SeriesPage() {
   const { id = '' } = useParams();
+
+  return (
+    <>
+      <SeriesHeader currentId={id.toLowerCase()} />
+      {/* Keyed by ID: switching shows unmounts the old content, which aborts its requests and
+          resets the video players and the episode list. */}
+      <SeriesContent key={id} id={id} />
+    </>
+  );
+}
+
+/** "← All shows" plus a compact picker to switch shows without going back. */
+function SeriesHeader({ currentId }: { currentId: string }) {
+  const navigate = useNavigate();
+  const { shows, loading, error } = useShowList();
+
+  return (
+    <div className={styles.subnav}>
+      <div className={`container ${styles.subnavInner}`}>
+        <Link to="/" className={styles.backLink}>
+          ← All shows
+        </Link>
+        {!error && (
+          <ShowPicker
+            shows={shows ?? []}
+            selectedId={currentId}
+            onSelect={(nextId) => navigate(`/series/${nextId}`)}
+            label="Switch show"
+            hideLabel
+            placeholder={loading ? 'Loading shows…' : 'Switch show…'}
+            disabled={loading}
+            compact
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SeriesContent({ id }: { id: string }) {
   const { data, loading, error, reload } = useSeries(id);
 
   useEffect(() => {

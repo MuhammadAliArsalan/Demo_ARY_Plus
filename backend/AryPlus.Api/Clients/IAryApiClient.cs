@@ -10,4 +10,7 @@ public interface IAryApiClient
 
     /// <summary>GET /api/v2/cdn/pg/{seriesId}?page=&amp;limit=10&amp;sort=</summary>
     Task<UpstreamEpisodePage> GetEpisodesAsync(string seriesId, int page, string sort, CancellationToken cancellationToken);
+
+    /// <summary>GET {relativePath}, the home rails endpoint (AryApi:LovHomePath).</summary>
+    Task<UpstreamHomeResponse> GetHomeAsync(string relativePath, CancellationToken cancellationToken);
 }
